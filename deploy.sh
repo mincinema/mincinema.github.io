@@ -19,7 +19,8 @@ git commit -q -m "영화의 이해: 한 편의 영화가 만들어지고 배급�
 
 git remote remove origin 2>/dev/null || true
 git remote add origin "https://github.com/${OWNER}/${REPO}.git"
-git push -u origin main
+# GitHub에서 README를 넣어 저장소를 만든 경우를 대비해 rebase 후 재시도
+git push -u origin main || { git pull --rebase origin main && git push -u origin main; }
 
 echo "== GitHub Pages 활성화 시도 =="
 gh api -X POST "/repos/${OWNER}/${REPO}/pages" \
